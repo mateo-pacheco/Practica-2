@@ -1,6 +1,6 @@
 import cors from "cors";
 import express from "express";
-import { env } from "./config/env.js";
+import { clientOrigins } from "./config/env.js";
 import { prisma } from "./config/prisma.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import authRoutes from "./routes/auth.routes.js";
@@ -9,7 +9,7 @@ import userRoutes from "./routes/user.routes.js";
 
 const app = express();
 
-app.use(cors({ origin: env.CLIENT_ORIGIN }));
+app.use(cors({ origin: clientOrigins }));
 app.use(express.json({ limit: "100kb" }));
 
 app.get("/api/health", async (_req, res) => {

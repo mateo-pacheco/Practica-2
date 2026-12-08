@@ -2,13 +2,23 @@
 
 Cliente React + Vite para el laboratorio de chat en tiempo real. Usa Tailwind CSS 4 para la interfaz, REST para autenticación, usuarios, conversaciones e historial, y Socket.IO para enviar y recibir mensajes.
 
-## Requisitos
+## Inicio con Docker Compose
+
+Con `backend/.env` configurado según el [README del backend](../backend/README.md#inicio-con-docker-compose), ejecuta desde la raíz del repositorio:
+
+```bash
+docker compose up --build -d --wait
+```
+
+Abre `http://localhost:5173`. El contenedor sirve la compilación de Vite y el navegador se conecta a la API en `http://localhost:3100`.
+
+## Requisitos para el inicio manual
 
 - Bun instalado.
 - El backend ejecutándose en `http://localhost:3100`.
 - El backend configurado con `CLIENT_ORIGIN=http://localhost:5173`.
 
-## Inicio
+## Inicio manual
 
 ```bash
 bun install

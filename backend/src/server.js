@@ -1,13 +1,13 @@
 import { createServer } from "node:http";
 import { Server } from "socket.io";
 import app from "./app.js";
-import { env } from "./config/env.js";
+import { clientOrigins, env } from "./config/env.js";
 import { prisma } from "./config/prisma.js";
 import { configureChatSocket } from "./sockets/chat.socket.js";
 
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
-  cors: { origin: env.CLIENT_ORIGIN },
+  cors: { origin: clientOrigins },
   maxHttpBufferSize: 100_000,
 });
 

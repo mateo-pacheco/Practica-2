@@ -4,12 +4,28 @@ API REST y Socket.IO construida con Bun, Express 5, PostgreSQL y Prisma.
 Las rutas usan JWT y las operaciones de mensajes verifican que el usuario
 pertenezca a la conversación.
 
-## Requisitos e inicio
+## Inicio con Docker Compose
+
+Desde la raíz del repositorio, si todavía no existe `backend/.env`, créalo a
+partir de `backend/.env.example` y configura `JWT_SECRET`. Conserva
+`CLIENT_ORIGIN=http://localhost:5173` para el frontend del Compose.
+Con esa configuración, la API y Socket.IO también aceptan `http://127.0.0.1:5173`.
+
+```powershell
+if (-not (Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+docker compose up --build -d --wait
+```
+
+El frontend queda en `http://localhost:5173` y la API en `http://localhost:3100`.
+El backend aplica las migraciones al arrancar y usa PostgreSQL por la red interna
+del Compose. Los datos se guardan en el volumen `postgres_data`.
+
+## Inicio manual del backend
 
 - Bun y Docker Desktop.
-- Desde la raíz del proyecto, inicia PostgreSQL: `docker compose up -d`.
 - Copia `.env.example` como `.env`. La cadena incluida corresponde al
   `docker-compose.yml` actual (puerto 5434).
+- Desde la raíz del proyecto, inicia PostgreSQL con `docker compose up -d postgres`.
 - En `backend/`, ejecuta `bun run db:generate`; si las tablas no existen,
   ejecuta `bun run db:migrate --name init`.
 - Inicia la API con `bun run dev`.
